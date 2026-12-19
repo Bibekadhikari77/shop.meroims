@@ -3322,3 +3322,183 @@ html.fx :is(.catcard, .card).is-done .pimg {
   transition-delay: 0s;
   transition-duration: 0.6s;
 }
+
+/* ================= 3D showcase (pinned ring) ================= */
+
+.showcase {
+  --p: 0;
+  --r: 440px; /* ring radius */
+  --w: 210px; /* item width */
+  position: relative;
+  height: 320vh;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.showcase__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding-top: 150px; /* clears the sticky site header */
+}
+
+.showcase__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 var(--gutter);
+  text-align: center;
+  /* Copy drifts up and fades as the ring takes over. */
+  opacity: calc(1 - max(0, var(--p) - 0.75) * 4);
+}
+
+.showcase__title {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.showcase__text {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.showcase__scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 1600px;
+  perspective-origin: 50% 40%;
+}
+
+/* Lies flat at p=0, stands up by p≈0.28, then turns a full revolution. */
+.showcase__ring {
+  position: relative;
+  z-index: 1;
+  margin-top: -100px;
+  opacity: calc(min(1, var(--p) * 9)); /* hidden while it still lies flat */
+  width: var(--w);
+  height: calc(var(--w) * 1.32);
+  transform-style: preserve-3d;
+  transform:
+    translateY(calc(max(0, 0.28 - var(--p)) * 700px))
+    rotateX(calc(-6deg + max(0, 0.28 - var(--p)) * 290deg))
+    rotateY(calc(var(--p) * -360deg))
+    scale(calc(0.55 + min(var(--p), 0.28) * 1.15));
+  will-change: transform;
+}
+
+.showcase__item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  color: var(--text);
+  transform: rotateY(var(--a)) translateZ(var(--r));
+  backface-visibility: hidden;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+.showcase__img {
+  position: relative;
+  flex: 1;
+  background: var(--surface);
+}
+
+.showcase__img .pimg {
+  padding: 12%;
+}
+
+.showcase__label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 12px;
+}
+
+.showcase__label strong {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.showcase__label small {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+/* Soft shadow pool under the ring. */
+.showcase__floor {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: min(900px, 90vw);
+  height: 120px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
+  opacity: calc(min(var(--p), 0.28) * 3.5);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 1199.98px) {
+  .showcase {
+    --r: 340px;
+    --w: 180px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .showcase {
+    --r: 210px;
+    --w: 130px;
+    height: 260vh;
+  }
+
+  .showcase__stage {
+    padding-top: 140px;
+  }
+
+  .showcase__ring {
+    margin-top: -40px;
+  }
+
+  .showcase__title {
+    font-size: 32px;
+  }
+
+  .showcase__label strong {
+    font-size: 11px;
+  }
+
+  .showcase__label small {
+    display: none;
+  }
+}
+
+/* No scroll-scrubbing for reduced motion: a short section with the ring at rest. */
+@media (prefers-reduced-motion: reduce) {
+  .showcase {
+    --p: 0.32;
+    height: auto;
+  }
+
+  .showcase__stage {
+    position: relative;
+    height: 720px;
+  }
+}

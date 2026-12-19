@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import Perks from "@/components/Perks";
 import FlashSale from "@/components/FlashSale";
 import CategoryGrid from "@/components/CategoryGrid";
+import Showcase3D from "@/components/Showcase3D";
 import PromoBanner from "@/components/PromoBanner";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
       <Perks />
       <FlashSale />
       <CategoryGrid />
+      <Showcase3D />
       <PromoBanner
         theme="sand"
         eyebrow="Billing counter"
