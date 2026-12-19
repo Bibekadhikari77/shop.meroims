@@ -2951,7 +2951,7 @@ svg {
 .footer__wordmark-track {
   display: flex;
   width: max-content;
-  animation: wordmark 36s linear infinite;
+  animation: wordmark 60s linear infinite;
 }
 
 .footer__wordmark:hover .footer__wordmark-track {
@@ -2963,19 +2963,9 @@ svg {
   flex-shrink: 0;
 }
 
+/* Gap between repeats, so the words don't run together. */
 .footer__wordmark-group span {
-  display: inline-flex;
-  align-items: center;
-}
-
-/* Small dot between repeats, a shade lighter than the letters. */
-.footer__wordmark-dot {
-  display: inline-block;
-  width: 0.14em;
-  height: 0.14em;
-  margin: 0 0.32em 0 0.28em;
-  border-radius: 50%;
-  background: #1c5a4e;
+  padding-right: 0.45em;
 }
 
 @keyframes wordmark {

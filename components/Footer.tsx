@@ -169,8 +169,7 @@ export default function Footer() {
             <div key={half} className="footer__wordmark-group">
               {[0, 1].map((i) => (
                 <span key={i}>
-                  {store.name}
-                  <i className="footer__wordmark-dot" />
+                  {store.displayName}
                 </span>
               ))}
             </div>
