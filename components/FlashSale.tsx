@@ -8,30 +8,17 @@ export default function FlashSale() {
   const items = flashSaleProducts();
   if (items.length === 0) return null;
   return (
-    <section className="flash" id="flash-sale">
-      <div className="flash__head">
-        <div className="flash__title-wrap">
-          <p className="eyebrow eyebrow--sale">
-            <span className="pulse" aria-hidden="true" /> Live now
-          </p>
-          <h2 className="flash__title">
-            Flash <span className="hand">Sale</span>
-          </h2>
-          <p className="flash__sub">Today-only prices. Limited stock on every item.</p>
-        </div>
-        <div className="flash__right">
-          <p className="flash__ends">Ends in</p>
-          <Countdown dark />
-          <Link href="/flash-sale" className="pill">
-            View all deals
-          </Link>
-        </div>
+    <section className="section wrap" id="flash-sale">
+      <div className="section__head">
+        <h2>Flash sale</h2>
+        <Countdown />
+        <Link href="/flash-sale" className="textlink">
+          See all deals
+        </Link>
       </div>
-      <div className="flash__rail">
-        {items.map((p) => (
-          <div key={p.slug} className="flash__item">
-            <ProductCard product={p} showFlash />
-          </div>
+      <div className="grid">
+        {items.slice(0, 4).map((p) => (
+          <ProductCard key={p.slug} product={p} showFlash />
         ))}
       </div>
     </section>

@@ -5,42 +5,58 @@ import { discountPercent, formatPrice, getCategory, type Product } from "@/lib/c
 
 export default function ProductCard({ product, showFlash }: { product: Product; showFlash?: boolean }) {
   const off = discountPercent(product);
-  const soldPct = product.flash ? Math.round((product.flash.sold / product.flash.total) * 100) : 0;
+  const { flash } = product;
 
   return (
     <article className="card">
-      <div className="card__media">
-        <div className="card__tags">
-          {off > 0 && <span className="card__tag card__tag--sale">-{off}%</span>}
-          {product.badge && <span className="card__tag">{product.badge}</span>}
-          {!product.inStock && <span className="card__tag">Out of stock</span>}
-        </div>
-        <ProductImage product={product} sizes="(max-width: 809px) 50vw, (max-width: 1199px) 50vw, 25vw" className="card__img" />
-        <div className="card__quick">
-          <AddToCart slug={product.slug} className="btn btn--dark btn--sm" label="Add to bag" disabled={!product.inStock} />
+      <div className="card__img">
+        <ProductImage product={product} sizes="(max-width: 700px) 50vw, 300px" />
+        {!product.inStock ? (
+          <span className="tag tag--out">Out of stock</span>
+        ) : (
+          (off > 0 || product.badge) && <span className="tag">{off > 0 ? `${off}% off` : product.badge}</span>
+        )}
+        {/* Revealed on hover or keyboard focus; on touch screens only the cart icon shows, always. */}
+        <div className="card__actions">
+          {product.inStock && (
+            <AddToCart
+              slug={product.slug}
+              className="btn btn--sm card__add"
+              name={product.name}
+              label={
+                <>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3 4h2.2l2.3 11h10l2-8H6M9.5 19.5h.01M16 19.5h.01" />
+                  </svg>
+                  <span>Add to cart</span>
+                </>
+              }
+            />
+          )}
+          <Link href={`/product/${product.slug}`} className="card__view" aria-label={`View ${product.name}`} title="View product">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+              <circle cx="12" cy="12" r="2.8" />
+            </svg>
+          </Link>
         </div>
       </div>
-      <div className="card__info">
-        <p className="card__brand">{getCategory(product.category)?.short}</p>
-        <Link href={`/product/${product.slug}`} className="card__name">
+      <p className="card__cat">{getCategory(product.category)?.short}</p>
+      <h3>
+        <Link href={`/product/${product.slug}`} className="card__link">
           {product.name}
         </Link>
-        <div className="card__price">
+      </h3>
+      {showFlash && flash && (
+        <p className="card__left">
+          {flash.total - flash.sold} of {flash.total} left
+        </p>
+      )}
+      <div className="card__foot">
+        <p className="card__price">
           <strong>{formatPrice(product.price)}</strong>
           {product.compareAt && <s>{formatPrice(product.compareAt)}</s>}
-        </div>
-        {showFlash && product.flash ? (
-          <div className="card__stock">
-            <div className="bar bar--sale">
-              <span style={{ width: `${soldPct}%` }} />
-            </div>
-            <p>
-              <strong>{product.flash.sold}</strong> sold · only {product.flash.total - product.flash.sold} left
-            </p>
-          </div>
-        ) : (
-          <p className="card__note">{product.inStock ? "In stock · Free delivery" : "Out of stock"}</p>
-        )}
+        </p>
       </div>
     </article>
   );

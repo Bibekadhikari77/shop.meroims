@@ -12,7 +12,7 @@ function remaining() {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export default function Countdown({ dark }: { dark?: boolean }) {
+export default function Countdown() {
   const [ms, setMs] = useState<number | null>(null);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export default function Countdown({ dark }: { dark?: boolean }) {
     s === null ? ["--", "--", "--"] : [pad(Math.floor(s / 3600)), pad(Math.floor((s % 3600) / 60)), pad(s % 60)];
 
   return (
-    <div className={`countdown${dark ? " countdown--dark" : ""}`} role="timer" aria-label="Time left in flash sale">
+    <div className="countdown" role="timer" aria-label="Time left in flash sale">
       {parts.map((p, i) => (
         <span key={i} className="countdown__unit">
           <span className="countdown__num">{p}</span>

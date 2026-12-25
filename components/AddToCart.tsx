@@ -5,14 +5,17 @@ import { useCart } from "./cart/CartContext";
 export default function AddToCart({
   slug,
   qty = 1,
-  className = "btn btn--dark",
-  label = "Add to bag",
+  className = "btn",
+  label = "Add to cart",
+  name,
   disabled,
 }: {
   slug: string;
   qty?: number;
   className?: string;
-  label?: string;
+  label?: React.ReactNode;
+  /** Product name, so repeated "Add" buttons are distinct to screen readers. */
+  name?: string;
   disabled?: boolean;
 }) {
   const { add } = useCart();
@@ -21,6 +24,7 @@ export default function AddToCart({
       type="button"
       className={className}
       disabled={disabled}
+      aria-label={name && !disabled ? `Add ${name} to cart` : undefined}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();

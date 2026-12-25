@@ -9,28 +9,25 @@ export const metadata: Metadata = { title: "Flash Sale", description: "Today-onl
 export default function FlashSalePage() {
   return (
     <>
-      <section className="page-hero page-hero--dark">
+      <section className="page-head wrap">
         <div>
-          <p className="eyebrow eyebrow--sale">
-            <span className="pulse" aria-hidden="true" /> Live now
-          </p>
-          <h1 className="page-hero__title">
-            Flash <span className="hand">Sale</span>
+          <h1 className="page-head__title">
+            Flash sale
           </h1>
-          <p className="page-hero__sub">Today-only prices. Limited stock on every item — once it’s gone, it’s gone.</p>
+          <p className="page-head__sub">Today-only prices. Limited stock on every item.</p>
         </div>
-        <div className="page-hero__timer">
-          <p className="flash__ends">Ends in</p>
-          <Countdown dark />
+        <div className="page-head__timer">
+          <p>Ends in</p>
+          <Countdown />
         </div>
       </section>
-      <section className="section section--tight">
+      <section className="section section--tight wrap">
         {flashSaleProducts().length ? (
           <Listing products={flashSaleProducts()} showFlash />
         ) : (
           <div className="empty">
             <p>No flash deals running right now — check back soon.</p>
-            <Link href="/#categories" className="btn btn--dark">
+            <Link href="/#categories" className="btn">
               Browse all products
             </Link>
           </div>
