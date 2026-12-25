@@ -38,7 +38,7 @@ export default async function ProductPage({ params }: Props) {
               {off > 0 && <span className="card__tag card__tag--sale">-{off}%</span>}
               {product.badge && <span className="card__tag">{product.badge}</span>}
             </div>
-            <ProductImage product={product} sizes="(max-width: 1199px) 100vw, 55vw" priority />
+            <ProductImage product={product} sizes="(max-width: 1199px) 100vw, 55vw" preload />
           </div>
           {product.images.length > 1 && (
             <div className="pdp__thumbs">

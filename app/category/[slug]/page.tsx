@@ -34,7 +34,7 @@ export default async function CategoryPage({ params }: Props) {
         </div>
         {items[0] && (
           <div className="page-hero__art">
-            <ProductImage product={items.find((p) => p.fit !== "cover") ?? items[0]} sizes="240px" priority />
+            <ProductImage product={items.find((p) => p.fit !== "cover") ?? items[0]} sizes="240px" preload />
           </div>
         )}
       </section>

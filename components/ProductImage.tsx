@@ -6,13 +6,13 @@ export default function ProductImage({
   product,
   index = 0,
   sizes,
-  priority,
+  preload,
   className = "",
 }: {
   product: Product;
   index?: number;
   sizes: string;
-  priority?: boolean;
+  preload?: boolean;
   className?: string;
 }) {
   const src = product.images[index] ?? product.images[0];
@@ -22,7 +22,7 @@ export default function ProductImage({
       alt={product.name}
       fill
       sizes={sizes}
-      priority={priority}
+      preload={preload}
       className={`pimg${product.fit === "cover" ? " pimg--cover" : ""} ${className}`}
     />
   );

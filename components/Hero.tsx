@@ -45,7 +45,7 @@ export default function Hero() {
         <div className="hero__art" aria-hidden="true">
           {tiles.map((p, i) => (
             <Link key={p.slug} href={`/product/${p.slug}`} tabIndex={-1} className={`hero__tile hero__tile--${"abc"[i]}`}>
-              <ProductImage product={p} sizes="(max-width: 1199px) 50vw, 30vw" priority />
+              <ProductImage product={p} sizes="(max-width: 1199px) 50vw, 30vw" preload />
             </Link>
           ))}
         </div>
