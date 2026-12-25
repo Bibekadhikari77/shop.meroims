@@ -1,0 +1,479 @@
+{
+  "url": "https://blanxersupply.com/",
+  "title": "Blanxer Supply",
+  "description": "Shop POS systems, thermal printers, label rolls and business supplies from Blanxer Supply in Nepal. Find the equipment and supplies your business needs.",
+  "scrapedAt": "2026-12-25T17:13:16.953Z",
+  "colors": {
+    "bg": "#ffffff",
+    "bgSecondary": "#dff0ff",
+    "text": "#000000",
+    "textSecondary": "#666666",
+    "primary": "#007ace",
+    "secondary": "#069af1",
+    "border": "#181819",
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "block",
+        "count": 1,
+        "area": 1097312,
+        "contrast": "dark"
+      },
+      {
+        "hex": "#dff0ff",
+        "role": "section",
+        "count": 1,
+        "area": 248464,
+        "contrast": "dark"
+      },
+      {
+        "hex": "#007ace",
+        "role": "text-accent",
+        "count": 1,
+        "area": 47626,
+        "contrast": "light"
+      },
+      {
+        "hex": "#181819",
+        "role": "badge",
+        "count": 1,
+        "area": 1280,
+        "contrast": "light"
+      },
+      {
+        "hex": "#069af1",
+        "role": "text-accent",
+        "count": 1,
+        "area": 500,
+        "contrast": "light"
+      },
+      {
+        "hex": "#0061a7",
+        "role": "text-accent",
+        "count": 1,
+        "area": 100,
+        "contrast": "light"
+      }
+    ]
+  },
+  "typography": {
+    "headingFont": {
+      "family": "Poppins, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "cleanFamily": "Poppins",
+      "weights": [
+        "600"
+      ],
+      "usedFor": "heading",
+      "fallback": "sans-serif"
+    },
+    "bodyFont": {
+      "family": "Poppins, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "cleanFamily": "Poppins",
+      "weights": [
+        "400"
+      ],
+      "usedFor": "body",
+      "fallback": "sans-serif"
+    },
+    "fontSizes": [
+      72,
+      60,
+      48,
+      36,
+      32,
+      30,
+      24,
+      20,
+      18,
+      16
+    ],
+    "lineHeights": [],
+    "details": [
+      {
+        "role": "H1",
+        "size": 60,
+        "weight": "600",
+        "lineHeight": "66px",
+        "letterSpacing": "-1.2px",
+        "font": "Poppins"
+      },
+      {
+        "role": "H2",
+        "size": 30,
+        "weight": "700",
+        "lineHeight": "36px",
+        "letterSpacing": "normal",
+        "font": "Poppins"
+      },
+      {
+        "role": "H3",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": "0.7px",
+        "font": "Poppins"
+      },
+      {
+        "role": "Body",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": "normal",
+        "font": "Poppins"
+      },
+      {
+        "role": "Small",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": "normal",
+        "font": "Poppins"
+      }
+    ]
+  },
+  "spacing": {
+    "base": 16,
+    "common": [
+      {
+        "value": 16,
+        "count": 16,
+        "role": "element"
+      },
+      {
+        "value": 24,
+        "count": 12,
+        "role": "card"
+      },
+      {
+        "value": 3,
+        "count": 9,
+        "role": "element"
+      },
+      {
+        "value": 12,
+        "count": 5,
+        "role": "element"
+      },
+      {
+        "value": 4,
+        "count": 4,
+        "role": "element"
+      },
+      {
+        "value": 8,
+        "count": 3,
+        "role": "element"
+      },
+      {
+        "value": 80,
+        "count": 3,
+        "role": "section"
+      },
+      {
+        "value": 14,
+        "count": 2,
+        "role": "element"
+      }
+    ]
+  },
+  "borderRadius": [
+    {
+      "value": 12,
+      "count": 11,
+      "role": "button"
+    },
+    {
+      "value": 16,
+      "count": 8,
+      "role": "card"
+    },
+    {
+      "value": 6,
+      "count": 6,
+      "role": "button"
+    },
+    {
+      "value": 8,
+      "count": 6,
+      "role": "button"
+    },
+    {
+      "value": 32,
+      "count": 2,
+      "role": "card"
+    },
+    {
+      "value": 4,
+      "count": 1,
+      "role": "subtle"
+    }
+  ],
+  "shadows": [
+    {
+      "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "count": 7,
+      "level": "low"
+    },
+    {
+      "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px",
+      "count": 4,
+      "level": "low"
+    },
+    {
+      "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.663262 -0.0698647 -0.15069 / 0.2) 0px 10px 15px -3px, oklab(0.663262 -0.0698647 -0.15069 / 0.2) 0px 4px 6px -4px",
+      "count": 3,
+      "level": "low"
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.3) 0px 20px 60px -15px",
+      "count": 2,
+      "level": "deep"
+    },
+    {
+      "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+      "count": 1,
+      "level": "low"
+    },
+    {
+      "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -6px",
+      "count": 1,
+      "level": "low"
+    }
+  ],
+  "components": {
+    "primaryButton": {
+      "bg": "#ffffff",
+      "border": "",
+      "borderRadius": 0,
+      "color": "#000000",
+      "fontSize": 16,
+      "fontWeight": "400",
+      "paddingH": 0,
+      "paddingV": 0,
+      "variant": "filled"
+    },
+    "secondaryButton": {
+      "bg": "#007ace",
+      "border": "",
+      "borderRadius": 6,
+      "color": "#ffffff",
+      "fontSize": 12,
+      "fontWeight": "400",
+      "paddingH": 32,
+      "paddingV": 14,
+      "variant": "filled"
+    },
+    "buttons": [
+      {
+        "bg": "#ffffff",
+        "border": "",
+        "borderRadius": 0,
+        "color": "#000000",
+        "fontSize": 16,
+        "fontWeight": "400",
+        "paddingH": 0,
+        "paddingV": 0,
+        "variant": "filled"
+      },
+      {
+        "bg": "transparent",
+        "border": "",
+        "borderRadius": 0,
+        "color": "#000000",
+        "fontSize": 16,
+        "fontWeight": "400",
+        "paddingH": 0,
+        "paddingV": 0,
+        "variant": "ghost"
+      },
+      {
+        "bg": "#007ace",
+        "border": "",
+        "borderRadius": 6,
+        "color": "#ffffff",
+        "fontSize": 12,
+        "fontWeight": "400",
+        "paddingH": 32,
+        "paddingV": 14,
+        "variant": "filled"
+      },
+      {
+        "bg": "transparent",
+        "border": "1px solid rgb(120, 205, 255)",
+        "borderRadius": 6,
+        "color": "#0061a7",
+        "fontSize": 12,
+        "fontWeight": "400",
+        "paddingH": 32,
+        "paddingV": 14,
+        "variant": "outline"
+      },
+      {
+        "bg": "#dff0ff",
+        "border": "",
+        "borderRadius": 33554400,
+        "color": "#000000",
+        "fontSize": 16,
+        "fontWeight": "400",
+        "paddingH": 0,
+        "paddingV": 0,
+        "variant": "pill"
+      },
+      {
+        "bg": "transparent",
+        "border": "",
+        "borderRadius": 0,
+        "color": "#007ace",
+        "fontSize": 14,
+        "fontWeight": "400",
+        "paddingH": 0,
+        "paddingV": 0,
+        "variant": "ghost"
+      }
+    ],
+    "card": {
+      "bg": "#ffffff",
+      "borderRadius": 16,
+      "padding": 12,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px"
+    }
+  },
+  "fontFaces": [],
+  "cssCustomProperties": [
+    {
+      "name": "--btn-gradient",
+      "value": "linear-gradient(92.73deg,#ff5872 5.58%,#e20bc3 51.02%,#883fff 94.61%)",
+      "category": "color"
+    },
+    {
+      "name": "--dark-primary-background",
+      "value": "#181818",
+      "category": "color"
+    },
+    {
+      "name": "--dark-secondary-background",
+      "value": "#161519",
+      "category": "color"
+    },
+    {
+      "name": "--dark-card-bg",
+      "value": "#282828",
+      "category": "color"
+    },
+    {
+      "name": "--dark-card-bg-2",
+      "value": "#242424",
+      "category": "color"
+    },
+    {
+      "name": "--dark-card-bg-3",
+      "value": "#202020",
+      "category": "color"
+    },
+    {
+      "name": "--dark-card-bg-hover",
+      "value": "#2a2a2a",
+      "category": "color"
+    },
+    {
+      "name": "--dark-card-bg-2-hover",
+      "value": "#2a2a2a",
+      "category": "color"
+    },
+    {
+      "name": "--dark-card-border",
+      "value": "#ffffff0f",
+      "category": "color"
+    },
+    {
+      "name": "--dark-card-2-border",
+      "value": "#ffffff14",
+      "category": "color"
+    },
+    {
+      "name": "--dark-primary-text",
+      "value": "#edffff",
+      "category": "color"
+    },
+    {
+      "name": "--dark-secondary-text",
+      "value": "#b2b2b2",
+      "category": "color"
+    },
+    {
+      "name": "--gradient-luxury",
+      "value": "linear-gradient(90deg,#e92063,#f1b47e)",
+      "category": "color"
+    },
+    {
+      "name": "--currency",
+      "value": "\"Rs \"",
+      "category": "other"
+    },
+    {
+      "name": "--font",
+      "value": "Poppins",
+      "category": "typography"
+    },
+    {
+      "name": "--color-custom-50",
+      "value": "#eff8ff",
+      "category": "color"
+    },
+    {
+      "name": "--color-custom-100",
+      "value": "#dff0ff",
+      "category": "color"
+    },
+    {
+      "name": "--color-custom-200",
+      "value": "#b8e3ff",
+      "category": "color"
+    },
+    {
+      "name": "--color-custom-300",
+      "value": "#78cdff",
+      "category": "color"
+    },
+    {
+      "name": "--color-custom-400",
+      "value": "#1aabff",
+      "category": "color"
+    },
+    {
+      "name": "--color-custom-500",
+      "value": "#069af1",
+      "category": "color"
+    },
+    {
+      "name": "--color-custom-600",
+      "value": "#007ace",
+      "category": "color"
+    },
+    {
+      "name": "--color-custom-700",
+      "value": "#0061a7",
+      "category": "color"
+    },
+    {
+      "name": "--color-custom-800",
+      "value": "#02528a",
+      "category": "color"
+    },
+    {
+      "name": "--color-custom-900",
+      "value": "#084572",
+      "category": "color"
+    }
+  ],
+  "tags": [
+    "light",
+    "rounded",
+    "accented",
+    "sans-serif"
+  ],
+  "mood": "Friendly, approachable design with rounded shapes and generous whitespace.",
+  "heroHeadline": "Blanxer Printer",
+  "heroSubtitle": "Experience the future of personal technology. Engineered for performance, designed for life.",
+  "isJapanese": false
+}

@@ -6,13 +6,13 @@ Built with Next.js (App Router), React and TypeScript. Styling is plain global C
 
 ## Features
 
-- **Category browsing.** The home page shows one card per category. Each card opens a category page with sorting and an in-stock filter.
+- **Category browsing.** The home page prints the categories on a receipt and shows one card for each, followed by every product with a category filter. Every category opens a category page with sorting and an in-stock filter.
 - **Product pages** with photos, prices excluding VAT, SKUs, related products and quantity selection.
-- **Bag.** A slide-out cart that is saved in the browser (`localStorage`).
-- **Checkout** with contact, delivery and payment steps (cash on delivery or bank transfer). Totals include 13% VAT, and the form checks the Nepali mobile number.
+- **Cart.** A slide-out cart that is saved in the browser (`localStorage`).
+- **Checkout** with contact, delivery and payment steps (cash on delivery). Totals include 13% VAT, and the form checks the Nepali mobile number.
 - **Flash Sale.** The Flash Sale section, countdown and header links appear automatically once any product is given a sale price.
 - **Search** by product name, SKU or category.
-- **Responsive layouts** for three screen sizes: desktop (≥1200px), tablet (810–1199px) and mobile (<810px).
+- **Responsive layouts** for three screen sizes: desktop (>1100px), tablet (701–1100px) and mobile (≤700px).
 
 ## Getting started
 
@@ -34,8 +34,8 @@ npm start
 
 ```
 app/                 Routes: home, category/[slug], product/[slug], search, flash-sale, checkout
-components/          UI components (header, footer, product card, category grid, hero, …)
-components/cart/     Cart context and slide-out bag
+components/          UI components (header, footer, product card, receipt hero, …)
+components/cart/     Cart context and slide-out cart
 lib/catalog.ts       Store details, categories, products and price helpers
 public/products/     Product photos
 app/globals.css      Design tokens and all styles
@@ -46,7 +46,7 @@ app/globals.css      Design tokens and all styles
 All store content lives in [`lib/catalog.ts`](lib/catalog.ts):
 
 - **Store details:** contact phone, email, address, social links and payment methods are in `store`.
-- **Categories:** add an entry to `categories`. The home grid shows five per row and wraps automatically.
+- **Categories:** add an entry to `categories`. The home grid gives each current category its own tile size; set one for a new category under `.bento__cell--<slug>` in `app/globals.css`.
 - **Products:** add an entry to `products` and put its photo in `public/products/`.
 - **Flash Sale:** on a product, set the old price as `compareAt`, the sale price as `price`, and `flash: { sold, total }`.
 
@@ -56,12 +56,12 @@ All store content lives in [`lib/catalog.ts`](lib/catalog.ts):
 
 ## Design
 
-- **Colours:** Deep Pine `#0f3b34` (primary) and Signal Orange `#f0542a` (accent, used for sales), on a neutral `#f3f4f1` surface.
-- **Fonts:** Inter for text and Gloria Hallelujah for handwritten accent words.
+- **Colours:** green `#0a7353` for actions, mint `#e8f5ef` surfaces, and marigold `#ffc145` for the cart count, step numbers and tags, on white.
+- **Font:** Poppins, including its Devanagari subset for the रु sign.
 - **Where to change them:** colour and spacing tokens are at the top of `app/globals.css`.
 
 ## Roadmap
 
 - Send checkout orders to the MeroIMS backend. Orders are only confirmed on screen for now.
 - Load products from the MeroIMS API instead of the static catalog.
-- Connect the newsletter form, and add the customer-care pages (order tracking, warranty, returns).
+- Add the customer-care pages (order tracking, warranty, returns).
