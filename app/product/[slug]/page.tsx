@@ -31,13 +31,10 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <section className="pdp">
+      <section className="pdp wrap">
         <div className="pdp__gallery">
           <div className="pdp__main">
-            <div className="card__tags">
-              {off > 0 && <span className="card__tag card__tag--sale">-{off}%</span>}
-              {product.badge && <span className="card__tag">{product.badge}</span>}
-            </div>
+            {(off > 0 || product.badge) && <span className="tag">{off > 0 ? `${off}% off` : product.badge}</span>}
             <ProductImage product={product} sizes="(max-width: 1199px) 100vw, 55vw" preload />
           </div>
           {product.images.length > 1 && (
@@ -55,7 +52,6 @@ export default async function ProductPage({ params }: Props) {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link> / <Link href={`/category/${category.slug}`}>{category.name}</Link>
           </nav>
-          <p className="card__brand">{category.name}</p>
           <h1 className="pdp__title">{product.name}</h1>
 
           <div className="pdp__price">
@@ -63,7 +59,7 @@ export default async function ProductPage({ params }: Props) {
             {product.compareAt && (
               <>
                 <s>{formatPrice(product.compareAt)}</s>
-                <span className="card__tag card__tag--sale">Save {formatPrice(product.compareAt - product.price)}</span>
+                <span className="pdp__save">Save {formatPrice(product.compareAt - product.price)}</span>
               </>
             )}
           </div>
@@ -74,9 +70,7 @@ export default async function ProductPage({ params }: Props) {
           {product.flash && (
             <div className="pdp__flash">
               <div>
-                <p className="eyebrow eyebrow--sale">
-                  <span className="pulse" aria-hidden="true" /> Flash Sale
-                </p>
+                <p><strong>Flash sale</strong></p>
                 <p className="muted">
                   {product.flash.sold} sold · only {product.flash.total - product.flash.sold} left at this price
                 </p>
@@ -95,10 +89,10 @@ export default async function ProductPage({ params }: Props) {
           <BuyBox slug={product.slug} disabled={!product.inStock} />
 
           <ul className="pdp__assure">
-            <li>✓ Free delivery</li>
-            <li>✓ Pay cash on delivery — or by bank transfer</li>
+            <li>Free delivery</li>
+            <li>Pay in cash on delivery</li>
             <li>
-              ✓ Questions? Call <a href={`tel:${store.contact.phone}`}>{store.contact.phone}</a>
+              Questions? Call <a href={`tel:${store.contact.phone}`}>{store.contact.phone}</a>
             </li>
           </ul>
           <p className="pdp__sku">SKU {product.sku}</p>
@@ -106,16 +100,11 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       {suggestions.length > 0 && (
-        <section className="section">
+        <section className="section wrap">
           <div className="section__head">
-            <div>
-              <p className="eyebrow">{related.length ? `More in ${category.name}` : "Keep shopping"}</p>
-              <h2 className="section__title">
-                You may <span className="hand">also</span> like
-              </h2>
-            </div>
-            <Link href={`/category/${category.slug}`} className="section__all">
-              View all →
+            <h2>{related.length ? `More from ${category.name}` : "You may also like"}</h2>
+            <Link href={`/category/${category.slug}`} className="textlink">
+              See the category
             </Link>
           </div>
           <div className="grid">

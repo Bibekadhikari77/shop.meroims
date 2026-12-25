@@ -18,19 +18,18 @@ export default async function SearchPage({ searchParams }: Props) {
 
   return (
     <>
-      <section className="page-hero">
+      <section className="page-head wrap">
         <div>
-          <p className="eyebrow">Search</p>
-          <h1 className="page-hero__title">{q ? `“${q}”` : "All products"}</h1>
+          <h1 className="page-head__title">{q ? `“${q}”` : "All products"}</h1>
           <form action="/search" className="search search--page" role="search">
             <input name="q" type="search" defaultValue={q} placeholder="Search monitors, printers, scanners…" aria-label="Search products" />
-            <button type="submit" className="btn btn--dark btn--sm">
+            <button type="submit" className="btn btn--sm">
               Search
             </button>
           </form>
         </div>
       </section>
-      <section className="section section--tight">
+      <section className="section section--tight wrap">
         <Listing key={q} products={results} />
       </section>
     </>

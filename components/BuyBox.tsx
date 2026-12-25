@@ -20,12 +20,12 @@ export default function BuyBox({ slug, disabled }: { slug: string; disabled?: bo
           +
         </button>
       </div>
-      <button type="button" className="btn btn--dark btn--grow" disabled={disabled} onClick={() => add(slug, qty)}>
-        {disabled ? "Out of stock" : "Add to bag"}
+      <button type="button" className="btn btn--grow" disabled={disabled} onClick={() => add(slug, qty)}>
+        {disabled ? "Out of stock" : "Add to cart"}
       </button>
       <button
         type="button"
-        className="btn btn--outline btn--grow"
+        className="btn btn--soft btn--grow"
         disabled={disabled}
         onClick={() => {
           add(slug, qty);

@@ -24,21 +24,21 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <section className="page-hero">
+      <section className="page-head wrap">
         <div>
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link> / <span>{category.name}</span>
           </nav>
-          <h1 className="page-hero__title">{category.name}</h1>
-          <p className="page-hero__sub">{category.blurb}</p>
+          <h1 className="page-head__title">{category.name}</h1>
+          <p className="page-head__sub">{category.blurb}</p>
         </div>
         {items[0] && (
-          <div className="page-hero__art">
-            <ProductImage product={items.find((p) => p.fit !== "cover") ?? items[0]} sizes="240px" preload />
+          <div className="page-head__art">
+            <ProductImage product={items.find((p) => p.fit !== "cover") ?? items[0]} sizes="320px" preload />
           </div>
         )}
       </section>
-      <section className="section section--tight">
+      <section className="section section--tight wrap">
         <Listing products={items} />
       </section>
     </>

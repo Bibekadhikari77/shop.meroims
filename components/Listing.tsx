@@ -40,7 +40,7 @@ export default function Listing({ products, showFlash }: { products: Product[]; 
             In stock
           </button>
           {anyOnSale && (
-            <button type="button" className={`chip chip--sale${onSale ? " is-on" : ""}`} aria-pressed={onSale} onClick={() => setOnSale((v) => !v)}>
+            <button type="button" className={`chip${onSale ? " is-on" : ""}`} aria-pressed={onSale} onClick={() => setOnSale((v) => !v)}>
               On sale
             </button>
           )}
