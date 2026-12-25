@@ -53,6 +53,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const remove = useCallback((slug: string) => setItems((prev) => prev.filter((l) => l.slug !== slug)), []);
+  const open = useCallback(() => setOpen(true), []);
+  const close = useCallback(() => setOpen(false), []);
   const clear = useCallback(() => setItems([]), []);
 
   const value = useMemo<CartState>(() => {
@@ -64,14 +66,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       count: lines.reduce((n, l) => n + l.qty, 0),
       subtotal: lines.reduce((n, l) => n + l.qty * l.product.price, 0),
       isOpen,
-      open: () => setOpen(true),
-      close: () => setOpen(false),
+      open,
+      close,
       add,
       setQty,
       remove,
       clear,
     };
-  }, [items, isOpen, add, setQty, remove, clear]);
+  }, [items, isOpen, open, close, add, setQty, remove, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
