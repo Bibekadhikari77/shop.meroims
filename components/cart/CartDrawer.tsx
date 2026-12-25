@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import ProductImage from "@/components/ProductImage";
-import { formatPrice, store } from "@/lib/catalog";
+import { formatPrice, store, whatsappUrl } from "@/lib/catalog";
 import { useCart } from "./CartContext";
 
 export default function CartDrawer() {
@@ -105,7 +105,7 @@ export default function CartDrawer() {
             </Link>
             <p className="cart__help">
               Pay in cash on delivery. Questions?{" "}
-              <a href={`https://wa.me/${store.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 Ask on WhatsApp
               </a>
             </p>

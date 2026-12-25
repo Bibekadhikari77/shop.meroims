@@ -14,7 +14,7 @@ export const store = {
   contact: {
     address: "Kathmandu, Nepal",
     phone: "9864503139",
-    whatsapp: "9779864503139", // country code + number, digits only
+    whatsapp: "9851455248", // shown in the header; links add the 977 country code
     email: "", // add an email to show it in the footer
     hours: "", // e.g. "Sun – Fri, 10:00 – 18:00"
   },
@@ -80,6 +80,8 @@ export const orderSteps = [
 ];
 
 // ---------- helpers ----------
+
+export const whatsappUrl = `https://wa.me/977${store.contact.whatsapp}`;
 
 export const formatPrice = (n: number) =>
   `${store.currencyPrefix} ${n.toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;

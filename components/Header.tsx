@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { categories, hasFlashSale, productsIn, store } from "@/lib/catalog";
+import { categories, hasFlashSale, productsIn, store, whatsappUrl } from "@/lib/catalog";
 import { useCart } from "./cart/CartContext";
 import Logo from "./Logo";
 import ProductImage from "./ProductImage";
@@ -57,11 +57,11 @@ export default function Header() {
           </Link>
         )}
         <a
-          href={`https://wa.me/${store.contact.whatsapp}`}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="header__wa"
-          aria-label={`Chat on WhatsApp, ${store.contact.phone}`}
+          aria-label={`Chat on WhatsApp, ${store.contact.whatsapp}`}
         >
           <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
             <path d="M12 1.5a10.4 10.4 0 0 0-9 15.6L1.5 22.5l5.6-1.4A10.4 10.4 0 1 0 12 1.5Z" fill="#25d366" />
@@ -70,7 +70,7 @@ export default function Header() {
               fill="#fff"
             />
           </svg>
-          <span>{store.contact.phone}</span>
+          <span>{store.contact.whatsapp}</span>
         </a>
         <button type="button" className="header__bag" onClick={open}>
           Cart <span aria-label={`${count} items`}>{count}</span>
