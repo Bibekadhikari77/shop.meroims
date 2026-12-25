@@ -5,11 +5,7 @@ import { useState } from "react";
 import ProductImage from "@/components/ProductImage";
 import { useCart } from "@/components/cart/CartContext";
 import { formatPrice, store } from "@/lib/catalog";
-
-const PAYMENT_NOTES: Record<string, string> = {
-  "Cash on delivery": "Pay in cash when your order arrives.",
-  "Bank transfer": "We’ll share our bank details when we call to confirm.",
-};
+import { districtsByProvince } from "@/lib/districts";
 
 type Placed = {
   ref: string;
@@ -21,30 +17,26 @@ type Placed = {
   items: number;
 };
 
-function Field({
-  label,
-  optional,
-  hint,
-  children,
-  wide,
-}: {
-  label: string;
-  optional?: boolean;
-  hint?: string;
-  children: React.ReactNode;
-  wide?: boolean;
-}) {
+function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <label className={`field${wide ? " field--wide" : ""}`}>
+    <label className="field">
       <span className="field__label">
         {label}
-        {optional ? <em>Optional</em> : <i aria-hidden="true">*</i>}
+        {required && <i aria-hidden="true">*</i>}
       </span>
       {children}
-      {hint && <span className="field__hint">{hint}</span>}
     </label>
   );
 }
+
+const phoneProps = {
+  type: "tel",
+  inputMode: "numeric",
+  placeholder: "98XXXXXXXX",
+  pattern: "9[78][0-9]{8}",
+  maxLength: 10,
+  title: "10-digit mobile number starting with 97 or 98",
+} as const;
 
 export default function CheckoutPage() {
   const { lines, subtotal, count, clear, open } = useCart();
@@ -60,9 +52,8 @@ export default function CheckoutPage() {
             <path d="m5 12.5 4.5 4.5L19 7.5" />
           </svg>
         </span>
-        <p className="eyebrow">Order received</p>
         <h1 className="checkout-done__title">
-          Thank you, <span className="hand">{placed.name.split(" ")[0]}</span>
+          Thank you, {placed.name.split(" ")[0]}
         </h1>
         <p className="muted">
           We’ll call you on <strong>{placed.phone}</strong> shortly to confirm your order and delivery time.
@@ -89,7 +80,7 @@ export default function CheckoutPage() {
             <dd>{formatPrice(placed.total)}</dd>
           </div>
         </dl>
-        <Link href="/" className="btn btn--dark">
+        <Link href="/" className="btn">
           Continue shopping
         </Link>
       </section>
@@ -99,10 +90,9 @@ export default function CheckoutPage() {
   if (lines.length === 0) {
     return (
       <section className="checkout-done">
-        <p className="eyebrow">Checkout</p>
-        <h1 className="checkout-done__title">Your bag is empty</h1>
+        <h1 className="checkout-done__title">Your cart is empty</h1>
         <p className="muted">Add a few products and come back here to place your order.</p>
-        <Link href="/search" className="btn btn--dark">
+        <Link href="/search" className="btn">
           Shop all products
         </Link>
       </section>
@@ -116,7 +106,6 @@ export default function CheckoutPage() {
           <Link href="/">Home</Link> / <span>Checkout</span>
         </nav>
         <h1 className="checkout-head__title">Checkout</h1>
-        <p className="muted">Fill in your details — we’ll call you to confirm before anything is dispatched.</p>
       </header>
 
       <form
@@ -130,7 +119,7 @@ export default function CheckoutPage() {
             ref: `MI-${Date.now().toString(36).slice(-6).toUpperCase()}`,
             name: get("name"),
             phone: `+977 ${get("phone")}`,
-            address: [get("address"), get("city")].filter(Boolean).join(", "),
+            address: [get("address"), get("district")].filter(Boolean).join(", "),
             payment: get("payment"),
             total,
             items: count,
@@ -140,83 +129,66 @@ export default function CheckoutPage() {
         }}
       >
         <div className="checkout__form">
-          <fieldset className="checkout__step">
-            <legend>
-              <span className="checkout__num">1</span> Contact details
-            </legend>
-            <div className="fields">
-              <Field label="Full name" wide>
-                <input required name="name" autoComplete="name" placeholder="e.g. Ram Bahadur Shrestha" />
-              </Field>
-              <Field label="Mobile number" hint="We’ll call this number to confirm your order.">
-                <span className="input-prefix">
-                  <span>+977</span>
-                  <input
-                    required
-                    name="phone"
-                    type="tel"
-                    inputMode="numeric"
-                    autoComplete="tel-national"
-                    placeholder="98XXXXXXXX"
-                    pattern="9[78][0-9]{8}"
-                    maxLength={10}
-                    title="10-digit mobile number starting with 97 or 98"
-                  />
-                </span>
-              </Field>
-              <Field label="Email" optional hint="For your order receipt.">
-                <input name="email" type="email" autoComplete="email" placeholder="you@example.com" />
-              </Field>
-            </div>
-          </fieldset>
+          <Field label="Full name" required>
+            <input required name="name" autoComplete="name" placeholder="Your name" />
+          </Field>
+          <Field label="Email">
+            <input name="email" type="email" autoComplete="email" placeholder="you@example.com" />
+          </Field>
+          <Field label="Phone number" required>
+            <input required name="phone" autoComplete="tel-national" {...phoneProps} />
+          </Field>
+          <Field label="Alternate phone">
+            <input name="altPhone" autoComplete="off" {...phoneProps} />
+          </Field>
+          <Field label="City / District" required>
+            <select required name="district" defaultValue="">
+              <option value="" disabled>
+                Choose
+              </option>
+              {Object.entries(districtsByProvince).map(([province, districts]) => (
+                <optgroup key={province} label={province}>
+                  {districts.map((d) => (
+                    <option key={d}>{d}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </Field>
+          <Field label="Address" required>
+            <input required name="address" autoComplete="street-address" placeholder="Street or tole" />
+          </Field>
+          <Field label="Landmark">
+            <input name="landmark" placeholder="Nearby place" />
+          </Field>
+          <Field label="Order note">
+            <input name="note" placeholder="Message" />
+          </Field>
 
-          <fieldset className="checkout__step">
-            <legend>
-              <span className="checkout__num">2</span> Delivery address
-            </legend>
-            <div className="fields">
-              <Field label="Street address / Tole" wide>
-                <input required name="address" autoComplete="street-address" placeholder="House no., street or tole" />
-              </Field>
-              <Field label="City">
-                <input required name="city" autoComplete="address-level2" placeholder="e.g. Kathmandu" />
-              </Field>
-              <Field label="Nearby landmark" optional>
-                <input name="landmark" placeholder="e.g. opposite Bhatbhateni" />
-              </Field>
-              <Field label="Business name" optional wide>
-                <input name="business" autoComplete="organization" placeholder="Shop, restaurant or office name" />
-              </Field>
-              <Field label="Delivery note" optional wide>
-                <textarea name="note" rows={3} placeholder="Best time to deliver, floor, or anything else we should know" />
-              </Field>
-            </div>
-          </fieldset>
-
-          <fieldset className="checkout__step">
-            <legend>
-              <span className="checkout__num">3</span> Payment method
-            </legend>
-            <div className="paychoice">
+          <div className="checkout__finish">
+            <fieldset className="paychoice" aria-label="Payment method">
               {store.payments.map((m, i) => (
                 <label key={m} className="paychoice__opt">
                   <input type="radio" name="payment" value={m} defaultChecked={i === 0} required />
                   <span className="paychoice__dot" aria-hidden="true" />
                   <span>
                     <strong>{m}</strong>
-                    <small>{PAYMENT_NOTES[m] ?? ""}</small>
                   </span>
                 </label>
               ))}
-            </div>
-          </fieldset>
+            </fieldset>
+            <button type="submit" className="btn checkout__submit">
+              Place order · {formatPrice(total)}
+            </button>
+          </div>
+          <p className="checkout__note">Nothing is charged now. We’ll call your phone number to confirm the order first.</p>
         </div>
 
         <aside className="checkout__summary">
           <div className="checkout__summary-head">
             <h2>Order summary</h2>
-            <button type="button" onClick={open}>
-              Edit bag
+            <button type="button" className="textlink" onClick={open}>
+              Edit cart
             </button>
           </div>
           <ul className="checkout__items">
@@ -236,7 +208,7 @@ export default function CheckoutPage() {
               </li>
             ))}
           </ul>
-          <dl className="checkout__totals">
+          <dl className="totals">
             <div>
               <dt>Subtotal</dt>
               <dd>{formatPrice(subtotal)}</dd>
@@ -249,21 +221,11 @@ export default function CheckoutPage() {
               <dt>Delivery</dt>
               <dd className="checkout__free">Free</dd>
             </div>
-            <div className="checkout__grand">
+            <div className="totals__grand">
               <dt>Total</dt>
               <dd>{formatPrice(total)}</dd>
             </div>
           </dl>
-          <button type="submit" className="btn btn--dark btn--block checkout__submit">
-            Place order · {formatPrice(total)}
-          </button>
-          <ul className="checkout__assure">
-            <li>✓ Nothing is charged now — we call to confirm first</li>
-            <li>✓ Genuine products, straight from our own shelves</li>
-            <li>
-              ✓ Questions? Call <a href={`tel:${store.contact.phone}`}>{store.contact.phone}</a>
-            </li>
-          </ul>
         </aside>
       </form>
     </div>
